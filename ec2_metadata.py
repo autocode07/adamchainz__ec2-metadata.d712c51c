@@ -142,11 +142,8 @@ class NetworkInterface(BaseLazyObject):
         )
 
     def _url(self, item):
-        return '{base}network/interfaces/macs/{mac}/{item}'.format(
-            base=METADATA_URL,
-            mac=self.mac,
-            item=item
-        )
+        """TODO: Implement this function"""
+        pass
 
     @cached_property
     def device_number(self):
