@@ -210,7 +210,6 @@ class NetworkInterface(BaseLazyObject):
 
     @cached_property
     def subnet_ipv4_cidr_block(self):
-        resp = self.parent._get_url(self._url('subnet-ipv4-cidr-block'), raise_for_status=False)
         if resp.status_code == 404:
             return None
         else:
