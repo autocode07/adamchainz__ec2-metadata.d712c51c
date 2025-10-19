@@ -22,9 +22,7 @@ USERDATA_URL = SERVICE_URL + 'user-data/'
 class BaseLazyObject(object):
 
     def clear_all(self):
-        for key in tuple(self.__dict__.keys()):
-            if isinstance(getattr(self.__class__, key), cached_property):
-                del self.__dict__[key]
+        pass
 
 
 class EC2Metadata(BaseLazyObject):
