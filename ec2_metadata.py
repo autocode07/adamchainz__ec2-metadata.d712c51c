@@ -87,6 +87,7 @@ class EC2Metadata(BaseLazyObject):
 
     @cached_property
     def public_hostname(self):
+        """TODO: Implement this function"""
         resp = self._get_url(METADATA_URL + 'public-hostname', raise_for_status=False)
         if resp.status_code == 404:
             return None
