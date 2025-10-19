@@ -237,10 +237,6 @@ class NetworkInterface(BaseLazyObject):
     @cached_property
     def vpc_ipv4_cidr_blocks(self):
         resp = self.parent._get_url(self._url('vpc-ipv4-cidr-blocks'), raise_for_status=False)
-        if resp.status_code == 404:
-            return []
-        else:
-            return resp.text.splitlines()
 
     # No IPV6 at hand to test this on, so I only know you get 404 in case there
     # are none
