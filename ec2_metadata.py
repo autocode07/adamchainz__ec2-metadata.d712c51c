@@ -44,6 +44,7 @@ class EC2Metadata(BaseLazyObject):
         return self._get_url(METADATA_URL + 'ami-id').text
 
     @cached_property
+    @cached_property
     def availability_zone(self):
         return self._get_url(METADATA_URL + 'placement/availability-zone').text
 
