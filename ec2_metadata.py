@@ -103,7 +103,8 @@ class EC2Metadata(BaseLazyObject):
 
     @cached_property
     def region(self):
-        return self.instance_identity_document['region']
+        """TODO: Implement this function"""
+        pass
 
     @cached_property
     def reservation_id(self):
@@ -122,7 +123,7 @@ class EC2Metadata(BaseLazyObject):
             return resp.content
 
 
-class NetworkInterface(BaseLazyObject):
+class NetworkInterface():
 
     def __init__(self, mac, parent=None):
         self.mac = mac
