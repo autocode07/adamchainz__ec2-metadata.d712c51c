@@ -162,16 +162,6 @@ class NetworkInterface(BaseLazyObject):
             associations[public_ip] = private_ips
         return associations
 
-    # No IPV6 instances at hand to test this on, so I only know you get 404 in
-    # case there are none
-    # @cached_property
-    # def ipv6s(self):
-    #     pass
-
-    @cached_property
-    def owner_id(self):
-        return self.parent._get_url(self._url('owner-id')).text
-
     @cached_property
     def private_hostname(self):
         return self.parent._get_url(self._url('local-hostname')).text
@@ -215,16 +205,6 @@ class NetworkInterface(BaseLazyObject):
             return None
         else:
             return resp.text
-
-    # No IPV6 instances at hand to test this on, so I only know you get 404 in
-    # case there are none
-    # @cached_property
-    # def subnet_ipv6_cidr_blocks(self):
-    #     pass
-
-    @cached_property
-    def vpc_id(self):
-        return self.parent._get_url(self._url('vpc-id')).text
 
     @cached_property
     def vpc_ipv4_cidr_block(self):
