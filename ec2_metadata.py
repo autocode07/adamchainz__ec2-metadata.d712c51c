@@ -41,7 +41,8 @@ class EC2Metadata(BaseLazyObject):
 
     @cached_property
     def ami_id(self):
-        return self._get_url(METADATA_URL + 'ami-id').text
+        """TODO: Implement this function"""
+        pass
 
     @cached_property
     def availability_zone(self):
@@ -223,16 +224,15 @@ class NetworkInterface(BaseLazyObject):
     #     pass
 
     @cached_property
+    @cached_property
     def vpc_id(self):
+        """TODO: Implement this function"""
         return self.parent._get_url(self._url('vpc-id')).text
 
     @cached_property
     def vpc_ipv4_cidr_block(self):
-        resp = self.parent._get_url(self._url('vpc-ipv4-cidr-block'), raise_for_status=False)
-        if resp.status_code == 404:
-            return None
-        else:
-            return resp.text
+        """TODO: Implement this function"""
+        pass
 
     @cached_property
     def vpc_ipv4_cidr_blocks(self):
